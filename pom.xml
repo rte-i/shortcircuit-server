@@ -51,6 +51,8 @@
         <!-- To remove after when using gridsuite dependencies release and computation version containing merged PR: https://github.com/gridsuite/computation/pull/19 -->
         <gridsuite-computation.version>1.8.0</gridsuite-computation.version>
         <gridsuite-filter.version>1.15.0</gridsuite-filter.version>
+        <powsybl-open-loadflow.version>2.2.0-SNAPSHOT</powsybl-open-loadflow.version>
+        <powsybl-open-sc.version>0.1.0-SNAPSHOT</powsybl-open-sc.version>
     </properties>
 
     <build>
@@ -180,6 +182,16 @@
         <dependency>
             <groupId>org.gridsuite</groupId>
             <artifactId>gridsuite-computation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.powsybl</groupId>
+            <artifactId>powsybl-open-loadflow</artifactId>
+            <version>${powsybl-open-loadflow.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.powsybl</groupId>
+            <artifactId>powsybl-open-sc-implementation</artifactId>
+            <version>${powsybl-open-sc.version}</version>
         </dependency>
 
         <!-- Runtime dependencies -->
