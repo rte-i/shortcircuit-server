@@ -19,7 +19,7 @@
 
     <groupId>org.gridsuite</groupId>
     <artifactId>gridsuite-shortcircuit-server</artifactId>
-    <version>2.29.0-SNAPSHOT</version>
+    <version>2.28.0</version>
 
     <packaging>jar</packaging>
     <name>Shortcircuit server</name>
@@ -51,8 +51,6 @@
         <!-- To remove after when using gridsuite dependencies release and computation version containing merged PR: https://github.com/gridsuite/computation/pull/19 -->
         <gridsuite-computation.version>1.8.0</gridsuite-computation.version>
         <gridsuite-filter.version>1.15.0</gridsuite-filter.version>
-        <powsybl-open-loadflow.version>2.2.0-SNAPSHOT</powsybl-open-loadflow.version>
-        <powsybl-open-sc.version>0.1.0-SNAPSHOT</powsybl-open-sc.version>
     </properties>
 
     <build>
@@ -103,6 +101,16 @@
                 <artifactId>gridsuite-filter</artifactId>
                 <version>${gridsuite-filter.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.powsybl</groupId>
+                <artifactId>powsybl-loadflow-api</artifactId>
+                <version>7.1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>com.powsybl</groupId>
+                <artifactId>powsybl-open-loadflow</artifactId>
+                <version>2.2.0-SNAPSHOT</version>
+            </dependency>
 
             <dependency><!-- To remove when integrate in next release of gridsuite-dependencies or powsybl-ws-dependencies -->
                 <groupId>com.squareup.okhttp3</groupId>
@@ -121,6 +129,12 @@
                 <scope>import</scope>
             </dependency>
 
+            <dependency>
+                <groupId>org.antlr</groupId>
+                <artifactId>antlr4</artifactId>
+                <version>4.13.2</version>
+            </dependency>
+
             <!-- project specific dependencies -->
             <dependency>
                 <groupId>com.vladmihalcea</groupId>
@@ -136,6 +150,12 @@
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.powsybl</groupId>
+            <artifactId>powsybl-open-sc-implementation</artifactId>
+            <version>0.1.0-SNAPSHOT</version>
         </dependency>
 
         <!-- Compilation dependencies -->
@@ -182,16 +202,6 @@
         <dependency>
             <groupId>org.gridsuite</groupId>
             <artifactId>gridsuite-computation</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.powsybl</groupId>
-            <artifactId>powsybl-open-loadflow</artifactId>
-            <version>${powsybl-open-loadflow.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.powsybl</groupId>
-            <artifactId>powsybl-open-sc-implementation</artifactId>
-            <version>${powsybl-open-sc.version}</version>
         </dependency>
 
         <!-- Runtime dependencies -->
