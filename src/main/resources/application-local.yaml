@@ -6,11 +6,23 @@ spring:
     addresses: localhost
   cloud:
     aws:
-      endpoint: http://localhost:19000
+      endpoint: http://localhost:9000
+      bucket: shortcircuit-results
+      credentials:
+        access-key: minioadmin
+        secret-key: minioadmin
+      s3:
+        path-style-access-enabled: true
 
 powsybl-ws:
   database:
+    queryBegin: '&'
+    customQuery: ${powsybl-ws.database.customQueryBegin}reWriteBatchedInserts=true
+    name: shortcircuit
     host: localhost
+    port: 5432
+    user: postgres
+    password: test
 
 powsybl:
   services:
@@ -24,6 +36,10 @@ gridsuite:
     report-server:
       base-uri: http://localhost:5028
 
+computation:
+  s3:
+    bucket: shortcircuit-results
+
 logging:
   level:
     # please let us debug that server
@@ -33,4 +49,4 @@ logging:
     com.rte_france.powsybl.courcirc.Courcirc: WARN
 
 shortcircuit-analysis:
-  default-provider: default-provider
+  default-provider: OpenShortCircuit
